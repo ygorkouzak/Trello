@@ -1,0 +1,25 @@
+# Blueprint do Render — sobe um único Web Service (Node) que serve o
+# front-end já buildado e o endpoint /api/board.
+# Importe este repositório em https://dashboard.render.com → "New +" → "Blueprint".
+services:
+  - type: web
+    name: painel-trello-maas
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Secrets — preencha no painel do Render (NÃO ficam no repositório).
+      - key: TRELLO_KEY
+        sync: false
+      - key: TRELLO_TOKEN
+        sync: false
+      - key: TRELLO_BOARD_ID
+        sync: false
+      # Configuração não-sensível.
+      - key: TRELLO_BOARD_NAME
+        value: Central de Inteligência
+      - key: REFRESH_INTERVAL_MS
+        value: "300000"
